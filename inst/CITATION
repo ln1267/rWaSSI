@@ -1,0 +1,9 @@
+bibentry(
+  bibtype = "Manual",
+  title = "rWaSSI: Reproducible Catchment Modelling and Analysis",
+  author = person("Ning", "Liu", email = "ning.liu@csiro.au"),
+  organization = "CSIRO Environment",
+  year = "2026",
+  note = sprintf("R package version %s", meta$Version),
+  url = "https://github.com/ln1267/rWaSSI"
+)

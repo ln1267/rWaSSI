@@ -1,0 +1,13 @@
+.DS_Store
+.Rhistory
+.Rproj.user/
+*.o
+*.so
+*.dll
+*.tar.gz
+.Rcheck/
+.env
+.venv-gee/
+__pycache__/
+runtime_outputs/
+www/gee_jobs/

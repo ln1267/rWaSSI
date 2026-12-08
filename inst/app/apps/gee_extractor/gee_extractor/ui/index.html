@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rWaSSI GEE Extractor</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>rWaSSI GEE Extractor</h1>
+    <p>Spatial input preparation for the rWaSSI research platform, built on WaSSI model theory. Select an upstream domain, download and inspect source data, then import the job into rWaSSI for model input preparation.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Job Setup</h2>
+      <label>Output package
+        <select id="outputFormat">
+          <option value="spatial_rasters" selected>Spatial rasters for rWaSSI input preparation</option>
+          <option value="tables">Existing table extraction</option>
+        </select>
+      </label>
+      <p class="field-note">Spatial packages download all required layers, preserve source QC and prepare a 500 m or 1 km grid. Choose complete calendar years from 2003 onward. Use the completed Job ID in rWaSSI's Import GEE job control.</p>
+      <div class="grid two">
+        <label>Latitude<input id="latitude" type="number" step="0.000001" value="34.93" /></label>
+        <label>Longitude<input id="longitude" type="number" step="0.000001" value="-82.26" /></label>
+      </div>
+
+      <div class="grid two">
+        <label>Start date<input id="startDate" type="date" value="2003-01-01" /></label>
+        <label>End date<input id="endDate" type="date" value="2021-12-31" /></label>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Spatial unit
+          <select id="spatialUnit">
+            <option value="hydrobasins" selected>HydroBASINS catchments</option>
+            <option value="grid">Grid clipped to upstream domain</option>
+          </select>
+        </label>
+        <label>Grid cell size (m)<input id="gridCellSizeM" type="number" min="100" max="1000000" value="5000" /></label>
+      </div>
+
+      <div class="grid two">
+        <label>HydroBASINS level<input id="hucLevel" type="number" min="1" max="12" value="7" /></label>
+        <label>Scale (m)<input id="scaleM" type="number" min="10" max="100000" value="500" /></label>
+      </div>
+      <div class="grid two">
+        <label>Land-cover source
+          <select id="landCoverProduct">
+            <option value="modis_igbp" selected>MODIS MCD12Q1 — IGBP (500 m)</option>
+            <option value="worldcover_3class">WorldCover 2021 — legacy 3 groups</option>
+          </select>
+        </label>
+        <label>Land-cover reference year<input id="landCoverYear" type="number" min="2001" max="2100" placeholder="Start year if blank" /></label>
+      </div>
+      <p class="field-note">MODIS preserves IGBP classes without merging. One reference-year map is fixed through the simulation. Native class fractions and QC-weighted LAI are retained; the 500 m / 1 km map uses categorical mode. Urban is not assumed wholly impervious or assigned zero LAI.</p>
+
+      <p class="field-note">Grid mode still uses the clicked point and HydroBASINS level to define the upstream domain, then builds a regular fishnet inside that domain.</p>
+
+      <div class="grid two">
+        <label class="check"><input id="dryRun" type="checkbox" /> Dry run (synthetic outputs)</label>
+        <label class="check"><input id="aggregateByLandcover" type="checkbox" /> Aggregate by land cover (catchments)</label>
+      </div>
+      <p class="field-note" id="tableOptionsNote">The controls below apply to existing table extraction. Spatial packages use CHIRPS/ERA5-Land, MODIS LAI/QC, the selected land-cover source, GHSL, MERIT and published SAC-SMA soil for the upstream catchment.</p>
+
+      <h3>Datasets</h3>
+      <div class="grid two">
+        <label class="check"><input id="optPrism" type="checkbox" checked /> PRISM</label>
+        <label class="check"><input id="optDaymet" type="checkbox" checked /> Daymet</label>
+        <label class="check"><input id="optGridmet" type="checkbox" checked /> GRIDMET ET0</label>
+        <label class="check"><input id="optLai" type="checkbox" checked /> LAI</label>
+        <label class="check"><input id="optSoil" type="checkbox" checked /> Soil</label>
+        <label class="check"><input id="optImp" type="checkbox" checked /> Impervious</label>
+      </div>
+
+      <h3>Asset Overrides (optional)</h3>
+      <p class="field-note">Defaults: USA uses PRISM/Daymet climate, USA soil/LAI assets, and NLCD impervious/land cover. Outside the USA, climate uses CHIRPS + ERA5-Land, soil uses the global SAC-SMA asset, and impervious uses GAIA. Mean elevation comes from MERIT DEM. Fill these only to override asset behavior.</p>
+      <label>LAI asset ID<input id="laiCollection" type="text" placeholder="MODIS/061/MCD15A3H or projects/.../LAI_asset" /></label>
+      <label>LAI band<input id="laiBand" type="text" placeholder="Lai" /></label>
+      <label>Soil image ID<input id="soilImage" type="text" placeholder="users/you/soil_image" /></label>
+      <label>Impervious image ID<input id="impImage" type="text" placeholder="users/you/impervious" /></label>
+
+      <div class="buttons">
+        <button id="previewUpstream" type="button">Preview Upstream</button>
+        <button id="submitJob" type="button">Submit Job</button>
+        <button id="loadJob" type="button">Load Job Status</button>
+        <button id="resumeJob" type="button" disabled>Resume failed job</button>
+      </div>
+
+      <label>Existing Job ID<input id="existingJobId" type="text" placeholder="Paste job_id to monitor" /></label>
+      <p class="field-note">To resume a failed spatial job, paste its ID and click Load Job Status, then Resume failed job. Saved dates and resolution are unchanged; completed source files and tiles are reused. Submit Job creates a new job.</p>
+    </section>
+
+    <section class="panel map-panel">
+      <h2>Map</h2>
+      <p id="previewSummary" class="field-note">Click the map or use Preview Upstream to show the upstream HydroBASINS domain.</p>
+      <div id="map"></div>
+      <p class="field-note map-crs-note">Basemap display: EPSG:3857 (Web Mercator). Catchment GeoJSON: EPSG:4326 (WGS 84). TIFF plots below retain their own projection; they are not map overlays.</p>
+      <div class="raster-preview-panel">
+        <h2>Downloaded TIFF previews</h2>
+        <p class="field-note">Inspect completed files without downloading again. Prepared grids and native downloads are listed separately; previews do not change the inputs.</p>
+        <div class="buttons">
+          <button id="refreshRasters" type="button" disabled>Refresh TIFF list</button>
+          <button id="plotRaster" type="button" disabled>Preview TIFF</button>
+        </div>
+        <label>Raster file<select id="rasterFile" disabled><option>Load a job first</option></select></label>
+        <label>Month / band / soil parameter<select id="rasterBand" disabled></select></label>
+        <p id="rasterMetadata" class="field-note"></p>
+        <p id="rasterCrs" class="field-note"></p>
+        <details id="rasterCrsDetails" hidden>
+          <summary>Full raster and plot CRS definitions</summary>
+          <pre id="rasterCrsDefinition"></pre>
+        </details>
+        <p id="rasterPreviewStatus" class="field-note" role="status">Load a job to preview its downloaded TIFFs.</p>
+        <a id="rasterImageLink" hidden target="_blank" rel="noopener" title="Open full-size TIFF preview">
+          <img id="rasterImage" alt="Downloaded TIFF preview with catchment outlines and legend" />
+        </a>
+      </div>
+    </section>
+
+    <section class="panel status-panel">
+      <h2>Status</h2>
+      <div id="statusBox">
+        <div><strong>Job ID:</strong> <span id="jobId">-</span></div>
+        <div><strong>Status:</strong> <span id="jobStatus">idle</span></div>
+        <div><strong>Progress:</strong> <span id="jobProgress">0%</span></div>
+        <div><strong>Message:</strong> <span id="jobMessage">Ready</span></div>
+      </div>
+      <a id="downloadLink" class="disabled" href="#" target="_blank" rel="noopener">Download ZIP</a>
+      <a id="downloadUpstreamGeojson" class="disabled" href="#" target="_blank" rel="noopener">Download Upstream GeoJSON</a>
+      <h3>Routing network</h3>
+      <p id="routingStatus" class="field-note">Load a job to inspect its saved HydroBASINS connectivity.</p>
+      <a id="downloadRouting" class="disabled" href="#">Download Routing.csv</a>
+      <a id="downloadRoutingOutlets" class="disabled" href="#">Download outlet record</a>
+      <pre id="logs"></pre>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js?v=igbp-1"></script>
+</body>
+</html>

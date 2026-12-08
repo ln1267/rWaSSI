@@ -1,0 +1,6 @@
+^\.gitignore$
+^\.github$
+^deploy$
+^LICENSE$
+^inst/app/runtime_outputs$
+^CITATION\.cff$

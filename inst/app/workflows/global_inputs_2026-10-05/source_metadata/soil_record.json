@@ -1,0 +1,14 @@
+{
+  "title": "A priori global 250m parameters for the SAC-SMA model",
+  "description": "The Sacramento Soil Moisture Accounting (SAC-SMA) model is extensively employed across various sectors due to its robust capability to simulate complex hydrological processes, such as the National Weather Service of United States. However, its effectiveness hinges on the availability of detailed soil parameters, some of which require comprehensive soil property information that can be challenging to acquire. Generally, the model necessitates either direct calibration against observed hydrological data or the derivation of soil parameters from existing soil information. This requirement underscores a significant hurdle in applying the SAC-SMA model, particularly in regions where soil surveys are limited or the observed hydrological data are not available. \nBuilding on the established need for detailed soil parameters in the SAC-SMA model, this report outlines the creation of an a priori dataset that includes 11 critical soil parameters. These parameters are indispensable for the global application of the SAC-SMA model. Through the integration of comprehensive soil property information, this dataset aims to mitigate the challenges associated with obtaining specific soil data, thereby facilitating more precise model application.",
+  "licence": "Creative Commons Attribution 4.0 International Licence",
+  "licenceLink": {
+    "relationship": "licence",
+    "mediaType": "text/html",
+    "href": "https://data.csiro.au/dap/ws/v2/licences/1121",
+    "fileUpload": false,
+    "fileId": 0
+  },
+  "rights": "All Rights (including copyright) CSIRO 2024.",
+  "doi": "10.25919/vj30-h988"
+}

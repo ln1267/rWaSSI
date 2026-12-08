@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">rWaSSI watershed mark</title>
+  <desc id="desc">A branching white river connects green and teal catchments inside a rounded navy square.</desc>
+  <rect width="128" height="128" rx="30" fill="#153B4A"/>
+  <path d="M64 15 100 35 112 68 92 101 62 114 26 94 16 59 34 30Z" fill="#217F83"/>
+  <path d="M64 15 60 48 35 64 16 59 34 30Z" fill="#B4D8B9"/>
+  <path d="m60 48 40-13 12 33-35 11Z" fill="#69B8AC"/>
+  <path d="m35 64 42 15-15 35-36-20Z" fill="#3C9A91"/>
+  <g fill="none" stroke="#F5FAF6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67 29 60 48 69 64 77 79 67 94 62 110" stroke-width="8"/>
+    <path d="m37 42 7 17 25 5m28-13-7 17-13 11M32 81l22 1 13 12" stroke-width="5"/>
+  </g>
+</svg>

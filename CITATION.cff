@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use rWaSSI, please cite it as below."
+type: software
+title: rWaSSI
+abstract: >-
+  R and Shiny workflow for spatial input preparation, simulation, scenarios,
+  calibration, discharge evaluation, mapping and reuse of model runs, based on
+  Water Supply Stress Index (WaSSI) model theory.
+version: 1.0.3
+date-released: 2026-12-08
+authors:
+  - family-names: Liu
+    given-names: Ning
+    affiliation: CSIRO Environment, Canberra, ACT, Australia
+    email: ning.liu@csiro.au
+license: GPL-2.0-or-later
+repository-code: https://github.com/ln1267/rWaSSI
+keywords:
+  - WaSSI
+  - SAC-SMA
+  - hydrological modelling
+  - water balance
+  - Shiny
+  - R

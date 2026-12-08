@@ -1,0 +1,24 @@
+{
+  "title": "CAMELS-AUS v2: updated hydrometeorological timeseries and landscape attributes for an enlarged set of catchments in Australia",
+  "doi": "10.5281/zenodo.14289037",
+  "version": "2.03",
+  "creators": [
+    {
+      "name": "Fowler, Keirnan",
+      "affiliation": "The University of Melbourne",
+      "orcid": "0000-0002-1983-0253"
+    },
+    {
+      "name": "Zhang, Ziqi",
+      "affiliation": null
+    },
+    {
+      "name": "Hou, Xue",
+      "affiliation": null
+    }
+  ],
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "publication_date": "2024-12-07"
+}

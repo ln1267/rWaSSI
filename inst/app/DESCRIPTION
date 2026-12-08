@@ -1,0 +1,61 @@
+Package: rWaSSI
+Type: Package
+Title: Reproducible Catchment Modelling and Analysis
+Version: 1.0.3
+Authors@R: c(
+    person("Ning", "Liu", email = "ning.liu@csiro.au", role = c("aut", "cre"),
+      comment = c(affiliation = "CSIRO Environment, Canberra, ACT, Australia")),
+    person("Felix", "Andrews", role = c("ctb", "cph"),
+      comment = "hydromad Sacramento C routines in src/"),
+    person("Joseph", "Guillaume", role = c("ctb", "cph"),
+      comment = "hydromad Sacramento state routine in src/"),
+    person("Patrice O.", "Yapo", role = "ctb",
+      comment = "C translation of the NWS SAC-SMA routine in src/fland1.c"))
+Description: An integrated research workflow built on Water Supply Stress Index
+    (WaSSI) model theory. Combines an R-based model implementation with spatial
+    input preparation, a local Shiny interface, catchment-targeted scenarios,
+    model evaluation, calibration and sensitivity
+    analysis, interactive mapping, reusable run bundles, and supporting
+    water-services indicators. The core model theory is inherited from WaSSI;
+    the surrounding software and analysis workflows are developed in rWaSSI
+    using established methods and open-source libraries.
+License: GPL (>= 2)
+URL: https://github.com/ln1267/rWaSSI
+BugReports: https://github.com/ln1267/rWaSSI/issues
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports:
+    bslib,
+    cartography,
+    curl,
+    dplyr,
+    DT,
+    exactextractr,
+    ggplot2,
+    htmltools,
+    htmlwidgets,
+    hydroGOF,
+    hydromad,
+    hydroTSM,
+    imputeTS,
+    jsonlite,
+    leaflet,
+    leaflet.extras,
+    lubridate,
+    plotly,
+    raster,
+    reshape2,
+    scales,
+    sensitivity,
+    sf,
+    shiny,
+    shinyFiles,
+    shinythemes,
+    shinyWidgets,
+    terra,
+    tidyr,
+    zip,
+    zoo
+Suggests: testthat
+Remotes: ln1267/hydromad@e2b5466ae0f970888d29c68d5e04e51559fbf62f
+NeedsCompilation: yes

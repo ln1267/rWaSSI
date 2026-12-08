@@ -1,0 +1,3 @@
+useDynLib(rWaSSI)
+export(run_app)
+export(example_bundle)

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="460" viewBox="0 0 1440 460" role="img" aria-labelledby="title desc">
+  <title id="title">rWaSSI — Catchment modelling and analysis built on WaSSI theory</title>
+  <desc id="desc">The rWaSSI research platform combines the WaSSI model foundation with developed input-preparation, evaluation and analysis workflows. Its logo shows green and teal catchments connected by branching rivers across climate, soils and vegetation.</desc>
+  <defs>
+    <clipPath id="canvas"><rect width="1440" height="460" rx="24"/></clipPath>
+    <clipPath id="basin">
+      <path d="m1105 36 98 29 45 62 87 20 48 81-34 74-83 27-40 70-109 27-80-43-105-7-52-76 20-88 67-40 28-76Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <rect width="1440" height="460" fill="#F3F6F2"/>
+    <path d="M843 0H1440V460H757c81-100 58-190 86-270 19-58 26-119 0-190Z" fill="#E7EFEB"/>
+    <!-- Quiet contour lines frame the catchment illustration. -->
+    <g fill="none" stroke="#CFDDD6" stroke-width="1.5">
+      <path d="M856-30c109 4 115 43 214 30s212-13 280 70 105 91 124 166"/>
+      <path d="M820-7c112 6 132 56 243 35s224-7 282 86 91 81 114 145"/>
+      <path d="M798 30c101 0 143 64 244 35s226 4 278 93 111 99 142 157"/>
+      <path d="M778 363c100 97 170 47 237 94s168 28 244-10 127-75 211-78"/>
+      <path d="M786 327c77 105 162 64 231 101s173 23 230-20 153-88 221-73"/>
+    </g>
+    <!-- The same mark used in the app navigation. -->
+    <g transform="translate(64 60) scale(.625)">
+      <rect width="128" height="128" rx="30" fill="#153B4A"/>
+      <path d="M64 15 100 35 112 68 92 101 62 114 26 94 16 59 34 30Z" fill="#217F83"/>
+      <path d="M64 15 60 48 35 64 16 59 34 30Z" fill="#B4D8B9"/>
+      <path d="m60 48 40-13 12 33-35 11Z" fill="#69B8AC"/>
+      <path d="m35 64 42 15-15 35-36-20Z" fill="#3C9A91"/>
+      <g fill="none" stroke="#F5FAF6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M67 29 60 48 69 64 77 79 67 94 62 110" stroke-width="8"/>
+        <path d="m37 42 7 17 25 5m28-13-7 17-13 11M32 81l22 1 13 12" stroke-width="5"/>
+      </g>
+    </g>
+    <g font-family="'Manrope', 'Helvetica Neue', Arial, sans-serif" fill="#153B4A">
+      <text x="165" y="119" font-size="70" font-weight="700" letter-spacing="-2">rWaSSI</text>
+      <text x="66" y="184" font-size="19" font-weight="600" letter-spacing="2.2">CATCHMENT MODELLING &amp; ANALYSIS</text>
+      <text x="64" y="263" font-size="43" font-weight="600" letter-spacing="-1">Water, carbon and</text>
+      <text x="64" y="318" font-size="43" font-weight="600" letter-spacing="-1">ecosystem services</text>
+      <path d="M66 354H650" stroke="#CAD8D0" stroke-width="1.5"/>
+      <text x="66" y="396" font-size="23" fill="#49675F">Climate · Soils · Vegetation · Catchments</text>
+    </g>
+    <!-- Schematic catchments, intentionally not a geographic dataset. -->
+    <g clip-path="url(#basin)" stroke="#F3F6F2" stroke-width="3" stroke-linejoin="round">
+      <path d="M840 20h580v430H840Z" fill="#78B8A9"/>
+      <path d="m955 65 150-29 21 80-69 47-99-20Z" fill="#BCD4B4"/>
+      <path d="m1105 36 98 29 45 62-75 47-47-58Z" fill="#91C3AC"/>
+      <path d="m1203 65 139 57 10 76-93 27-86-51 75-47Z" fill="#D5DDB9"/>
+      <path d="m958 143 99 20 18 81-110 21-85-53Z" fill="#5AA598"/>
+      <path d="m1057 163 69-47 47 58-18 93-80-23Z" fill="#A7CBAF"/>
+      <path d="m1173 174 86 51 26 93-119 11-11-62Z" fill="#438F87"/>
+      <path d="m1259 225 93-27 61 44-64 60-64 16Z" fill="#9BC6B2"/>
+      <path d="m880 212 85 53 32 87-65 24-52-76Z" fill="#A8C5A5"/>
+      <path d="m965 265 110-21 52 90-110 49-20-31Z" fill="#70B5A3"/>
+      <path d="m1075 244 80 23 11 62-40 70-109 27v-43l110-49Z" fill="#247E80"/>
+    </g>
+    <path d="m1105 36 98 29 45 62 87 20 48 81-34 74-83 27-40 70-109 27-80-43-105-7-52-76 20-88 67-40 28-76Z" fill="none" stroke="#629788" stroke-width="2"/>
+    <!-- Connected tributaries converge at the lower catchment outlet. -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#236D72" opacity=".2">
+        <path d="m1121 72 5 44-30 54 13 53-10 56 27 55-28 45-25 34" stroke-width="21"/>
+      </g>
+      <g stroke="#F8FCF8">
+        <path d="m1121 72 5 44-30 54 13 53-10 56 27 55-28 45-25 34" stroke-width="11"/>
+        <path d="m1003 110 25 42 68 18m125-63-28 50-40 25-44 41m-165-7 45 28 46-4 64 39m197-80-49 31-29 39-57 18-35 47m-165-21 43 33 61 3 33 30" stroke-width="7"/>
+      </g>
+    </g>
+    <g fill="#153B4A" stroke="#F8FCF8" stroke-width="4">
+      <circle cx="1096" cy="170" r="7"/>
+      <circle cx="1126" cy="334" r="7"/>
+      <circle cx="1073" cy="413" r="8"/>
+    </g>
+  </g>
+</svg>
